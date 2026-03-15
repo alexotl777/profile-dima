@@ -10,11 +10,16 @@ export default function ProtectedRoute({ children }) {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) return setAllowed(false)
 
-      const { data: profile } = await supabase
+      const { data: profile, error } = await supabase
         .from('profiles')
         .select('role')
         .eq('id', user.id)
         .single()
+
+      if (error) {
+        console.error('ProtectedRoute profile fetch error:', error)
+        return setAllowed(false)
+      }
 
       setAllowed(profile?.role === 'admin')
     }

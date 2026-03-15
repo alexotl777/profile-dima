@@ -33,7 +33,7 @@ const CertCard = ({ cert, onDelete }) => {
         )}
         <img
           src={cert.Img}
-          alt="Certificate"
+          alt="Сертификат"
           onLoad={() => setImgLoaded(true)}
           className={`w-full aspect-[16/11.5] object-cover group-hover:scale-105 transition-transform duration-500 ${imgLoaded ? 'block' : 'hidden'}`}
         />
@@ -43,7 +43,7 @@ const CertCard = ({ cert, onDelete }) => {
               onClick={() => onDelete(cert.id)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/30 text-red-300 text-xs w-full justify-center hover:bg-red-500/30 transition-colors"
             >
-              <Trash2 className="w-3 h-3" /> Delete
+              <Trash2 className="w-3 h-3" /> Удалить
             </button>
           </div>
         )}
@@ -87,7 +87,7 @@ export default function Certificates() {
   }
 
   const deleteCert = async (id) => {
-    if (!confirm('Delete this certificate?')) return
+    if (!confirm('Удалить этот сертификат?')) return
     await supabase.from('certificates').delete().eq('id', id)
     fetchCerts()
   }
@@ -103,9 +103,9 @@ export default function Certificates() {
           </div>
         </div>
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white">Certificates</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Сертификаты</h1>
           <p className="text-gray-500 text-xs">
-            {loading ? 'Loading...' : `${certs.length} certificates total`}
+            {loading ? 'Загрузка...' : `Всего сертификатов: ${certs.length}`}
           </p>
         </div>
       </div>
@@ -114,7 +114,7 @@ export default function Certificates() {
       <Card>
         <div className="p-5 sm:p-6 space-y-4">
           <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-            <Plus className="w-4 h-4 text-indigo-400" /> Upload Certificate
+            <Plus className="w-4 h-4 text-indigo-400" /> Загрузить сертификат
           </h2>
 
           <label
@@ -132,8 +132,8 @@ export default function Certificates() {
                 <div className="w-11 h-11 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto">
                   <ImageIcon className="w-5 h-5 text-indigo-400" />
                 </div>
-                <p className="text-sm text-gray-300">Drag & drop or click to upload</p>
-                <p className="text-xs text-gray-600">PNG, JPG, WEBP supported</p>
+                <p className="text-sm text-gray-300">Перетащите файл сюда или нажмите для загрузки</p>
+                <p className="text-xs text-gray-600">Поддерживаются PNG, JPG, WEBP</p>
               </div>
             )}
             <input type="file" accept="image/*" onChange={e => handleFile(e.target.files[0])} className="hidden" />
@@ -145,13 +145,13 @@ export default function Certificates() {
               <div className="flex gap-2 shrink-0">
                 <button onClick={() => { setFile(null); setPreview(null) }}
                   className="px-3 py-1.5 rounded-xl border border-white/10 text-gray-500 hover:text-white text-xs transition-colors">
-                  Clear
+                  Очистить
                 </button>
                 <button onClick={uploadImage} disabled={uploading} className="relative group/u">
                   <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-60 blur group-hover/u:opacity-100 transition duration-300" />
                   <div className="relative flex items-center gap-2 px-4 py-1.5 bg-[#030014] rounded-xl border border-white/10">
                     {uploading ? <div className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Upload className="w-3.5 h-3.5 text-indigo-400" />}
-                    <span className="text-xs text-gray-200">{uploading ? 'Uploading...' : 'Upload'}</span>
+                    <span className="text-xs text-gray-200">{uploading ? 'Загрузка...' : 'Загрузить'}</span>
                   </div>
                 </button>
               </div>
@@ -171,7 +171,7 @@ export default function Certificates() {
         <Card>
           <div className="p-16 text-center">
             <Award className="w-10 h-10 text-gray-700 mx-auto mb-3" />
-            <p className="text-gray-500 text-sm">No certificates yet.</p>
+            <p className="text-gray-500 text-sm">Сертификатов пока нет.</p>
           </div>
         </Card>
       ) : (

@@ -58,7 +58,7 @@ const Certificate = ({ ImgSertif }) => {
 					<img
 						className="certificate-image"
 						src={ImgSertif}
-						alt="Certificate"
+						alt="Сертификат"
 						style={{
 							width: "100%",
 							height: "auto",
@@ -114,7 +114,7 @@ const Certificate = ({ ImgSertif }) => {
 								fontWeight: 600,
 								textShadow: "0 2px 4px rgba(0,0,0,0.3)",
 							}}>
-							View Certificate
+							Открыть сертификат
 						</Typography>
 					</Box>
 				</Box>
@@ -180,7 +180,7 @@ const Certificate = ({ ImgSertif }) => {
 					{/* Modal Image */}
 					<img
 						src={ImgSertif}
-						alt="Certificate Full View"
+						alt="Полный просмотр сертификата"
 						style={{
 							display: "block",
 							maxWidth: "100%",

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, memo } from "react"
 import { Helmet } from "react-helmet-async"
-import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
+import { Github, Mail, ExternalLink, Send, Sparkles } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -11,7 +11,7 @@ const StatusBadge = memo(() => (
       <div className="relative px-3 sm:px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-white/10">
         <span className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
           <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-blue-400" />
-          Ready to Innovate
+          Открыт к сильным backend-задачам
         </span>
       </div>
     </div>
@@ -24,7 +24,7 @@ const MainTitle = memo(() => (
       <span className="relative inline-block">
         <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
         <span className="relative bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-          Frontend
+          Python + Go
         </span>
       </span>
       <br />
@@ -54,7 +54,7 @@ const CTAButton = memo(({ href, text, icon: Icon }) => (
           <span className="bg-gradient-to-r from-gray-200 to-white bg-clip-text text-transparent font-medium z-10">
             {text}
           </span>
-          <Icon className={`w-4 h-4 text-gray-200 ${text === 'Contact' ? 'group-hover:translate-x-1' : 'group-hover:rotate-45'} transform transition-all duration-300 z-10`} />
+          <Icon className={`w-4 h-4 text-gray-200 ${text === 'Связаться' ? 'group-hover:translate-x-1' : 'group-hover:rotate-45'} transform transition-all duration-300 z-10`} />
         </span>
       </div>
     </button>
@@ -76,12 +76,12 @@ const SocialLink = memo(({ icon: Icon, link, label }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["Network & Telecom Student", "Tech Enthusiast"];
-const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
+const WORDS = ["Python + Golang разработчик", "Backend engineer", "FastAPI / Go / Kafka / PostgreSQL"];
+const TECH_STACK = ["Python", "Golang", "FastAPI", "PostgreSQL", "Kafka", "Redis", "Docker"];
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/EkiZR", label: "GitHub Profile" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/ekizr/", label: "LinkedIn Profile" },
-  { icon: Instagram, link: "https://www.instagram.com/ekizr_/?hl=id", label: "Instagram Profile" }
+  { icon: Github, link: "https://github.com/alexotl777", label: "GitHub" },
+  { icon: Send, link: "https://t.me/nne_d1ma", label: "Telegram" },
+  { icon: Mail, link: "mailto:da.otlivan@yandex.ru", label: "Email" }
 ];
 
 const Home = () => {
@@ -140,25 +140,24 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Eki Zulfar Rachman — Frontend Web Developer</title>
-        <meta name="description" content="Website resmi Eki Zulfar Rachman, Front-End Web Developer. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan." />
+        <title>Дмитрий Отливан — Python + Golang разработчик</title>
+        <meta name="description" content="Портфолио Дмитрия Отливана, Python + Golang разработчика. FastAPI, PostgreSQL, Kafka, Redis, Docker, высоконагруженные API, микросервисы и ML-интеграции." />
      <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://ekizr.com" />
-        <meta property="og:title" content="Eki Zulfar Rachman — Frontend Web Developer" />
-     <meta property="og:description" content="Website resmi dan portofolio Eki Zulfar Rachman, Front-End Web Developer." />
-        <meta property="og:url" content="https://ekizr.com" />
+        <link rel="canonical" href="https://github.com/alexotl777" />
+        <meta property="og:title" content="Дмитрий Отливан — Python + Golang разработчик" />
+     <meta property="og:description" content="Python + Golang backend developer: FastAPI, PostgreSQL, Kafka, Redis, Docker, CI/CD и production-интеграции." />
+        <meta property="og:url" content="https://github.com/alexotl777" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{`
           {
             "@context": "https://schema.org",
             "@type": "Person",
-            "name": "Eki Zulfar Rachman",
-            "jobTitle": "Frontend Developer",
-            "url": "https://ekizr.com",
+            "name": "Дмитрий Отливан",
+            "jobTitle": "Python and Golang Developer",
+            "url": "https://github.com/alexotl777",
             "sameAs": [
-              "https://github.com/EkiZR",
-              "https://www.linkedin.com/in/ekizr/",
-              "https://www.instagram.com/ekizr_/"
+              "https://github.com/alexotl777",
+              "https://t.me/nne_d1ma"
             ]
           }
         `}</script>
@@ -188,7 +187,7 @@ const Home = () => {
                   <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed font-light"
                     data-aos="fade-up"
                     data-aos-delay="1000">
-                    Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.
+                    Проектирую и разрабатываю backend-сервисы на Python и Golang: высоконагруженные API, микросервисы, интеграции с Kafka, PostgreSQL, Redis и ML-системами.
                   </p>
 
                   {/* Tech Stack */}
@@ -200,8 +199,8 @@ const Home = () => {
 
                   {/* CTA Buttons */}
                   <div className="flex flex-row gap-3 w-full justify-start" data-aos="fade-up" data-aos-delay="1400">
-                    <CTAButton href="#Portofolio" text="Projects" icon={ExternalLink} />
-                    <CTAButton href="#Contact" text="Contact" icon={Mail} />
+                    <CTAButton href="#Portofolio" text="Проекты" icon={ExternalLink} />
+                    <CTAButton href="#Contact" text="Связаться" icon={Mail} />
                   </div>
 
                   {/* Social Links */}
@@ -230,7 +229,7 @@ const Home = () => {
                   }`}>
                     <img
                       src="Animation1.gif"
-                      alt="Developer Animation"
+                      alt="Анимация разработчика"
                       className={`w-full h-full object-contain transition-all duration-500 ${
                         isHovering 
                           ? "scale-[95%] sm:scale-[90%] md:scale-[90%] lg:scale-[90%] rotate-2" 

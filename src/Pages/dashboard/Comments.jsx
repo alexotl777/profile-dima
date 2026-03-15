@@ -59,7 +59,7 @@ export default function Comments() {
   };
 
   const remove = async (id) => {
-    if (!confirm("Delete this comment?")) return;
+    if (!confirm("Удалить этот комментарий?")) return;
     await supabase.from("portfolio_comments").delete().eq("id", id);
     fetchComments();
   };
@@ -68,7 +68,7 @@ export default function Comments() {
 
   const formatDate = (dateStr) => {
     if (!dateStr) return "";
-    return new Date(dateStr).toLocaleDateString("en-US", {
+    return new Date(dateStr).toLocaleDateString("ru-RU", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -107,10 +107,10 @@ export default function Comments() {
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-white">
-              Comments
+              Комментарии
             </h1>
             <p className="text-gray-500 text-xs">
-              {comments.length} total · {pinnedCount} pinned
+              {comments.length} всего · {pinnedCount} закреплено
             </p>
           </div>
         </div>
@@ -118,8 +118,8 @@ export default function Comments() {
         {/* Filter tabs */}
         <div className="flex gap-1 p-1 rounded-xl bg-white/5 border border-white/10">
           {[
-            { value: "all", label: "All", count: comments.length },
-            { value: "pinned", label: "Pinned", count: pinnedCount },
+            { value: "all", label: "Все", count: comments.length },
+            { value: "pinned", label: "Закрепленные", count: pinnedCount },
           ].map((tab) => (
             <button
               key={tab.value}
@@ -148,10 +148,10 @@ export default function Comments() {
       {/* Stats row */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { label: "Total", value: comments.length, color: "text-indigo-400" },
-          { label: "Pinned", value: pinnedCount, color: "text-purple-400" },
+          { label: "Всего", value: comments.length, color: "text-indigo-400" },
+          { label: "Закреплено", value: pinnedCount, color: "text-purple-400" },
           {
-            label: "Unpinned",
+            label: "Обычные",
             value: comments.length - pinnedCount,
             color: "text-blue-400",
           },
@@ -174,7 +174,7 @@ export default function Comments() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name or message..."
+          placeholder="Поиск по имени или сообщению..."
           className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-gray-200 placeholder-gray-600 text-sm outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all"
         />
         {search && (
@@ -190,7 +190,7 @@ export default function Comments() {
       {/* Result count when searching */}
       {search && (
         <p className="text-xs text-gray-500 -mt-3">
-          {filtered.length} result{filtered.length !== 1 ? "s" : ""} for "
+          Найдено: {filtered.length} по запросу "
           {search}"
         </p>
       )}
@@ -206,10 +206,10 @@ export default function Comments() {
             <MessageSquare className="w-10 h-10 text-gray-700 mx-auto mb-3" />
             <p className="text-gray-500 text-sm">
               {search
-                ? "No comments match your search."
+                ? "По вашему запросу комментарии не найдены."
                 : filter === "pinned"
-                  ? "No pinned comments."
-                  : "No comments yet."}
+                  ? "Закрепленных комментариев нет."
+                  : "Комментариев пока нет."}
             </p>
           </div>
         </Card>
@@ -242,13 +242,13 @@ export default function Comments() {
                       <span className="text-sm font-semibold text-white">
                         {/* Highlight search match in name */}
                         {highlightMatch(
-                          comment.user_name || "Anonymous",
+                          comment.user_name || "Аноним",
                           search,
                         )}
                       </span>
                       {comment.is_pinned && (
                         <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/25 text-indigo-300 text-xs">
-                          <Pin className="w-2.5 h-2.5" /> Pinned
+                          <Pin className="w-2.5 h-2.5" /> Закреплено
                         </span>
                       )}
                       <span className="flex items-center gap-1 text-gray-600 text-xs ml-auto shrink-0">

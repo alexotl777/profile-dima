@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../supabase";
+import { normalizeProjects, projectFormToDb } from "../../utils/project";
 import {
   Plus,
   Trash2,
@@ -138,13 +139,13 @@ const ProjectCard = ({ project, onDelete, onEdit }) => {
               onClick={() => onEdit(project)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-500/25 text-indigo-400 hover:bg-indigo-500/10 text-xs transition-colors"
             >
-              <Pencil className="w-3 h-3" /> Edit
+              <Pencil className="w-3 h-3" /> Изменить
             </button>
             <button
               onClick={() => onDelete(project.id)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500/20 text-red-400 hover:bg-red-500/10 text-xs transition-colors"
             >
-              <Trash2 className="w-3 h-3" /> Delete
+              <Trash2 className="w-3 h-3" /> Удалить
             </button>
           </div>
         </div>
@@ -187,7 +188,7 @@ const ProjectForm = ({
   initial,
   onSubmit,
   onCancel,
-  submitLabel = "Save Project",
+  submitLabel = "Сохранить проект",
   uploading,
 }) => {
   const [form, setForm] = useState({
@@ -225,47 +226,47 @@ const ProjectForm = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
           <InputField
-            label="Project Title"
+            label="Название проекта"
             value={form.Title}
             onChange={set("Title")}
-            placeholder="e.g. My Portfolio Website"
+            placeholder="Например: API для аналитики"
             required
           />
         </div>
 
         <div className="sm:col-span-2 space-y-1.5">
           <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
-            Description
+            Описание
           </label>
           <textarea
             value={form.Description}
             onChange={set("Description")}
-            placeholder="Describe what this project does, its purpose, and impact..."
+            placeholder="Кратко опишите, что делает проект и какую задачу решает..."
             rows={3}
             className="w-full bg-[#0d0d22] border border-white/10 rounded-xl px-4 py-2.5 text-gray-200 placeholder-gray-600 text-sm outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/20 transition-all resize-none"
           />
         </div>
 
         <InputField
-          label="Tech Stack (comma separated)"
+          label="Стек технологий (через запятую)"
           value={form.TechStack}
           onChange={set("TechStack")}
-          placeholder="e.g. React, Tailwind, Supabase"
+          placeholder="Например: Python, FastAPI, PostgreSQL"
         />
         <InputField
-          label="Key Features (comma separated)"
+          label="Ключевые возможности (через запятую)"
           value={form.Features}
           onChange={set("Features")}
-          placeholder="e.g. Auth, Dark mode, REST API"
+          placeholder="Например: авторизация, очереди, метрики"
         />
         <InputField
-          label="Live URL"
+          label="Ссылка на проект"
           value={form.Link}
           onChange={set("Link")}
-          placeholder="https://yourproject.com"
+          placeholder="https://example.com"
         />
         <InputField
-          label="GitHub URL"
+          label="GitHub ссылка"
           value={form.Github}
           onChange={set("Github")}
           placeholder="https://github.com/username/repo"
@@ -273,7 +274,7 @@ const ProjectForm = ({
 
         <div className="sm:col-span-2 space-y-1.5">
           <label className="text-xs text-indigo-300/70 uppercase tracking-wider font-medium">
-            Project Image
+            Изображение проекта
           </label>
           <label className="flex items-center gap-4 w-full bg-[#0d0d22] border border-dashed border-white/15 rounded-xl px-4 py-4 cursor-pointer hover:border-indigo-500/40 hover:bg-white/4 transition-all">
             {preview ? (
@@ -289,10 +290,10 @@ const ProjectForm = ({
             )}
             <div>
               <p className="text-sm text-gray-300">
-                {preview ? "Change image" : "Click to upload image"}
+                {preview ? "Изменить изображение" : "Нажмите, чтобы загрузить изображение"}
               </p>
               <p className="text-xs text-gray-600 mt-0.5">
-                PNG, JPG, WEBP supported
+                Поддерживаются PNG, JPG, WEBP
               </p>
             </div>
             <input
@@ -311,7 +312,7 @@ const ProjectForm = ({
           onClick={onCancel}
           className="px-4 py-2 rounded-xl border border-white/10 text-gray-400 hover:text-white text-sm transition-colors"
         >
-          Cancel
+          Отмена
         </button>
         <button type="submit" disabled={uploading} className="relative group/s">
           <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-60 blur group-hover/s:opacity-100 transition duration-300" />
@@ -322,7 +323,7 @@ const ProjectForm = ({
               <Upload className="w-4 h-4 text-indigo-400" />
             )}
             <span className="text-sm text-gray-200">
-              {uploading ? "Saving..." : submitLabel}
+              {uploading ? "Сохраняем..." : submitLabel}
             </span>
           </div>
         </button>
@@ -340,11 +341,17 @@ export default function Projects() {
 
   const fetchProjects = async () => {
     setLoading(true);
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("projects")
       .select("*")
       .order("created_at", { ascending: false });
-    setProjects(data || []);
+    if (error) {
+      console.error("Fetch projects error:", error);
+      setProjects([]);
+      setLoading(false);
+      return;
+    }
+    setProjects(normalizeProjects(data || []));
     setLoading(false);
   };
 
@@ -365,19 +372,15 @@ export default function Projects() {
     setUploading(true);
     let imgUrl = "";
     if (file) imgUrl = await uploadImage(file);
-    await supabase.from("projects").insert({
-      Title: form.Title,
-      Description: form.Description,
-      Img: imgUrl,
-      TechStack: form.TechStack.split(",")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      Features: form.Features.split(",")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      Link: form.Link,
-      Github: form.Github,
-    });
+    const { error } = await supabase
+      .from("projects")
+      .insert(projectFormToDb(form, imgUrl));
+    if (error) {
+      console.error("Create project error:", error);
+      alert(`Ошибка сохранения проекта: ${error.message}`);
+      setUploading(false);
+      return;
+    }
     setShowCreate(false);
     setUploading(false);
     fetchProjects();
@@ -387,29 +390,23 @@ export default function Projects() {
     setUploading(true);
     let imgUrl = editProject.Img || "";
     if (file) imgUrl = await uploadImage(file);
-    await supabase
+    const { error } = await supabase
       .from("projects")
-      .update({
-        Title: form.Title,
-        Description: form.Description,
-        Img: imgUrl,
-        TechStack: form.TechStack.split(",")
-          .map((s) => s.trim())
-          .filter(Boolean),
-        Features: form.Features.split(",")
-          .map((s) => s.trim())
-          .filter(Boolean),
-        Link: form.Link,
-        Github: form.Github,
-      })
+      .update(projectFormToDb(form, imgUrl))
       .eq("id", editProject.id);
+    if (error) {
+      console.error("Update project error:", error);
+      alert(`Ошибка обновления проекта: ${error.message}`);
+      setUploading(false);
+      return;
+    }
     setEditProject(null);
     setUploading(false);
     fetchProjects();
   };
 
   const deleteProject = async (id) => {
-    if (!confirm("Delete this project?")) return;
+    if (!confirm("Удалить этот проект?")) return;
     await supabase.from("projects").delete().eq("id", id);
     fetchProjects();
   };
@@ -427,10 +424,10 @@ export default function Projects() {
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-white">
-              Projects
+              Проекты
             </h1>
             <p className="text-gray-500 text-xs">
-              {loading ? "Loading..." : `${projects.length} projects total`}
+              {loading ? "Загрузка..." : `Всего проектов: ${projects.length}`}
             </p>
           </div>
         </div>
@@ -442,18 +439,18 @@ export default function Projects() {
           <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-50 blur group-hover:opacity-80 transition duration-300" />
           <div className="relative flex items-center gap-2 px-4 py-2.5 bg-[#030014] rounded-xl border border-white/10">
             <Plus className="w-4 h-4 text-indigo-400" />
-            <span className="text-sm text-gray-200">New Project</span>
+            <span className="text-sm text-gray-200">Новый проект</span>
           </div>
         </button>
       </div>
 
       {/* Create Modal */}
       {showCreate && (
-        <Modal title="Add New Project" onClose={() => setShowCreate(false)}>
+        <Modal title="Добавить проект" onClose={() => setShowCreate(false)}>
           <ProjectForm
             onSubmit={handleCreate}
             onCancel={() => setShowCreate(false)}
-            submitLabel="Save Project"
+            submitLabel="Сохранить проект"
             uploading={uploading}
           />
         </Modal>
@@ -461,12 +458,12 @@ export default function Projects() {
 
       {/* Edit Modal */}
       {editProject && (
-        <Modal title="Edit Project" onClose={() => setEditProject(null)}>
+        <Modal title="Редактировать проект" onClose={() => setEditProject(null)}>
           <ProjectForm
             initial={editProject}
             onSubmit={handleEdit}
             onCancel={() => setEditProject(null)}
-            submitLabel="Update Project"
+            submitLabel="Обновить проект"
             uploading={uploading}
           />
         </Modal>
@@ -484,7 +481,7 @@ export default function Projects() {
           <div className="p-16 text-center">
             <FolderGit2 className="w-10 h-10 text-gray-700 mx-auto mb-3" />
             <p className="text-gray-500 text-sm">
-              No projects yet. Create your first one!
+              Проектов пока нет. Добавь первый.
             </p>
           </div>
         </Card>

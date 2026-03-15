@@ -17,7 +17,7 @@ const Comment = memo(({ comment, formatDate, index, isPinned = false }) => (
         {isPinned && (
             <div className="flex items-center gap-2 mb-3 text-indigo-400">
                 <Pin className="w-4 h-4" />
-                <span className="text-xs font-medium uppercase tracking-wide">Pinned Comment</span>
+                <span className="text-xs font-medium uppercase tracking-wide">Закрепленный комментарий</span>
             </div>
         )}
         <div className="flex items-start gap-3">
@@ -47,7 +47,7 @@ const Comment = memo(({ comment, formatDate, index, isPinned = false }) => (
                         </h4>
                         {isPinned && (
                             <span className="px-2 py-0.5 text-xs bg-indigo-500/20 text-indigo-300 rounded-full">
-                                Admin
+                                Админ
                             </span>
                         )}
                     </div>
@@ -76,7 +76,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
         if (file) {
             // Check file size (5MB limit)
             if (file.size > 5 * 1024 * 1024) {
-                alert('File size must be less than 5MB. Please choose a smaller image.');
+                alert('Размер файла должен быть меньше 5 МБ.');
                 // Reset the input
                 if (e.target) e.target.value = '';
                 return;
@@ -84,7 +84,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
             
             // Check file type
             if (!file.type.startsWith('image/')) {
-                alert('Please select a valid image file.');
+                alert('Выбери корректный файл изображения.');
                 if (e.target) e.target.value = '';
                 return;
             }
@@ -121,14 +121,14 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
         <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2" data-aos="fade-up" data-aos-duration="1000">
                 <label className="block text-sm font-medium text-white">
-                    Name <span className="text-red-400">*</span>
+                    Имя <span className="text-red-400">*</span>
                 </label>
                 <input
                     type="text"
                     value={userName}
                     onChange={(e) => setUserName(e.target.value)}
                      maxLength={15}
-                    placeholder="Enter your name"
+                    placeholder="Введите имя"
                     className="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"
                     required
                 />
@@ -136,7 +136,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
 
             <div className="space-y-2" data-aos="fade-up" data-aos-duration="1200">
                 <label className="block text-sm font-medium text-white">
-                    Message <span className="text-red-400">*</span>
+                    Сообщение <span className="text-red-400">*</span>
                 </label>
                 <textarea
                     ref={textareaRef}
@@ -144,7 +144,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
                      maxLength={200}
 
                     onChange={handleTextareaChange}
-                    placeholder="Write your message here..."
+                    placeholder="Напишите сообщение..."
                     className="w-full p-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all resize-none min-h-[120px]"
                     required
                 />
@@ -152,7 +152,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
 
             <div className="space-y-2" data-aos="fade-up" data-aos-duration="1400">
                 <label className="block text-sm font-medium text-white">
-                    Profile Photo <span className="text-gray-400">(optional)</span>
+                    Фото профиля <span className="text-gray-400">(необязательно)</span>
                 </label>
                 <div className="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-xl">
                     {imagePreview ? (
@@ -172,7 +172,7 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
                                 className="flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all group"
                             >
                                 <X className="w-4 h-4" />
-                                <span>Remove Photo</span>
+                                <span>Удалить фото</span>
                             </button>
                         </div>
                     ) : (
@@ -190,10 +190,10 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
                                 className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-500/20 text-indigo-400 hover:bg-indigo-500/30 transition-all border border-dashed border-indigo-500/50 hover:border-indigo-500 group"
                             >
                                 <ImagePlus className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                                <span>Choose Profile Photo</span>
+                                <span>Выбрать фото профиля</span>
                             </button>
                             <p className="text-center text-gray-400 text-sm mt-2">
-                                Max file size: 5MB
+                                Максимальный размер: 5 МБ
                             </p>
                         </div>
                     )}
@@ -211,12 +211,12 @@ const CommentForm = memo(({ onSubmit, isSubmitting, error }) => {
                     {isSubmitting ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Posting...</span>
+                            <span>Публикация...</span>
                         </>
                     ) : (
                         <>
                             <Send className="w-4 h-4" />
-                            <span>Post Comment</span>
+                            <span>Отправить комментарий</span>
                         </>
                     )}
                 </div>
@@ -350,7 +350,7 @@ const Komentar = () => {
                 throw error;
             }
         } catch (error) {
-            setError('Failed to post comment. Please try again.');
+            setError('Не удалось отправить комментарий. Попробуй еще раз.');
             console.error('Error adding comment: ', error);
         } finally {
             setIsSubmitting(false);
@@ -365,12 +365,12 @@ const Komentar = () => {
         const diffHours = Math.floor(diffMinutes / 60);
         const diffDays = Math.floor(diffHours / 24);
 
-        if (diffMinutes < 1) return 'Just now';
-        if (diffMinutes < 60) return `${diffMinutes}m ago`;
-        if (diffHours < 24) return `${diffHours}h ago`;
-        if (diffDays < 7) return `${diffDays}d ago`;
+        if (diffMinutes < 1) return 'Только что';
+        if (diffMinutes < 60) return `${diffMinutes} мин назад`;
+        if (diffHours < 24) return `${diffHours} ч назад`;
+        if (diffDays < 7) return `${diffDays} дн назад`;
 
-        return new Intl.DateTimeFormat('en-US', {
+        return new Intl.DateTimeFormat('ru-RU', {
             year: 'numeric',
             month: 'short',
             day: 'numeric'
@@ -388,7 +388,7 @@ const Komentar = () => {
                         <MessageCircle className="w-6 h-6 text-indigo-400" />
                     </div>
                     <h3 className="text-xl font-semibold text-white">
-                        Comments <span className="text-indigo-400">({totalComments})</span>
+                        Комментарии <span className="text-indigo-400">({totalComments})</span>
                     </h3>
                 </div>
             </div>
@@ -421,7 +421,7 @@ const Komentar = () => {
                     {comments.length === 0 && !pinnedComment ? (
                         <div className="text-center py-8" data-aos="fade-in">
                             <UserCircle2 className="w-12 h-12 text-indigo-400 mx-auto mb-3 opacity-50" />
-                            <p className="text-gray-400">No comments yet. Start the conversation!</p>
+                            <p className="text-gray-400">Комментариев пока нет. Будьте первым.</p>
                         </div>
                     ) : (
                         comments.map((comment, index) => (

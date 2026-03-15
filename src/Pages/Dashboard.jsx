@@ -7,9 +7,9 @@ import Comments from './dashboard/Comments'
 import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { to: 'projects', label: 'Projects', icon: FolderGit2 },
-  { to: 'certificates', label: 'Certificates', icon: Award },
-  { to: 'comments', label: 'Comments', icon: MessageSquare },
+  { to: 'projects', label: 'Проекты', icon: FolderGit2 },
+  { to: 'certificates', label: 'Сертификаты', icon: Award },
+  { to: 'comments', label: 'Комментарии', icon: MessageSquare },
 ]
 
 export default function Dashboard() {
@@ -33,20 +33,20 @@ export default function Dashboard() {
           </div>
         </div>
         <div>
-          <p className="text-sm font-semibold text-white">Dashboard</p>
-          <p className="text-xs text-gray-500">Admin Panel</p>
+          <p className="text-sm font-semibold text-white">Панель</p>
+          <p className="text-xs text-gray-500">Администрирование</p>
         </div>
       </div>
 
       {/* Badge */}
       <div className="shrink-0 px-3 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-        <span className="text-indigo-300 text-xs font-medium">Portfolio Manager</span>
+        <span className="text-indigo-300 text-xs font-medium">Управление портфолио</span>
       </div>
 
       {/* Nav */}
       <nav className="flex flex-col gap-1 flex-1 min-h-0">
-        <p className="text-[10px] text-gray-600 uppercase tracking-widest px-3 mb-2 shrink-0">Menu</p>
+        <p className="text-[10px] text-gray-600 uppercase tracking-widest px-3 mb-2 shrink-0">Меню</p>
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
           const active = location.pathname.includes(to)
           return (
@@ -74,7 +74,7 @@ export default function Dashboard() {
         className="shrink-0 flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:text-red-400 hover:bg-red-500/5 border border-transparent hover:border-red-500/15 transition-all duration-200 text-sm"
       >
         <LogOut className="w-4 h-4 shrink-0" />
-        Sign Out
+        Выйти
       </button>
     </div>
   )
@@ -117,7 +117,7 @@ export default function Dashboard() {
           >
             <Menu className="w-4 h-4" />
           </button>
-          <span className="text-sm font-medium text-white">Dashboard</span>
+          <span className="text-sm font-medium text-white">Панель</span>
         </div>
 
         {/* Hanya main yang overflow-y-auto — scrollbar bisa diklik normal */}
